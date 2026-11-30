@@ -1,47 +1,52 @@
 # The Silver Tree of Karakorum
 
-A Three.js miniature diorama of the silver tree fountain in Möngke Khan's palace at Karakorum, capital of the Mongol Empire, as described by the Franciscan friar William of Rubruck, who saw it in 1254.
+A browser-based 3D diorama of the silver drinking fountain in Möngke Khan’s palace. It brings William of Rubruck’s 1254 description to life, from the angel raising its trumpet to four gilded serpents pouring drinks into silver bowls.
 
-An angel on top of the tree sounds a trumpet, four gilded serpents pour wine, clarified mare's milk, honey mead and rice wine into silver bowls while silver lions sit at its roots, and a cup-bearer carries a cup up to the Khan while an attendant cries "Uuhai!" and a musician plays.
+**[Explore the interactive diorama](https://karakorum.hairhan.com/)**
 
-## Run it
+[![Illustrated plate of the Silver Tree of Karakorum. A trumpet-bearing angel crowns a silver tree. Four gilded serpents pour into bowls beside silver lions on a tiled plinth.](docs/silver-tree.svg)](https://karakorum.hairhan.com/)
 
-It is a single static page, `index.html`, with no build step. Three.js r160 and the two addons it uses are bundled in `vendor/three/`, the font in `fonts/` and the recitation in the root folder, so the scene itself needs no third-party resources.
+*The fountain as depicted in the project. Its proportions and ornament are interpretive.*
 
-Serve the folder with any static server and open it in a browser that supports import maps:
+## Explore the scene
+
+Drag or pinch to explore the miniature, or focus the scene and use the arrow keys and **+** / **−**. A 32-second sequence follows the trumpet, the four pours and the cup-bearer’s route to the Khan. Pause the scene to inspect the model. With reduced motion enabled, it starts paused.
+
+**Listen to the poem** plays a Mongolian recitation. Its volume animates the columns of traditional Mongolian script behind the model. Open **Notes** to see which details come from historical sources and which are reconstructed.
+
+## How it was built
+
+- **Procedural modeling in Three.js.** The fountain, court figures, tiled floor and palace furnishings are assembled from meshes generated in JavaScript. Seeded randomness keeps details such as foliage and surface patterns consistent on reload. The scene uses an orthographic camera, toon shading and pixel textures to give the model the look of a tabletop miniature.
+- **Time-based choreography.** One timeline drives the captions and the 3D action, from the angle of the trumpet to the height of the liquid in each bowl and the cup-bearer’s path up and down separate stairs.
+- **Audio-reactive Canvas 2D.** A Web Audio analyser measures the recitation’s amplitude and uses it to modulate the speed, brightness and embers of the Mongolian-script background. Audio starts on request.
+- **Static delivery.** Native ES modules and a vendored Three.js r160 keep the site runnable with a plain static file server. If WebGL cannot start, the page shows the illustrated fountain and keeps the notes and poem available.
+
+## Run locally
+
+From the repository root, start a static server and open [localhost:8000](http://localhost:8000) in a browser with import maps and WebGL support.
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000.
+| File | Responsibility |
+| --- | --- |
+| [index.html](index.html) | Page, historical notes and sharing metadata |
+| [src/main.js](src/main.js) | Startup, controls and graphics fallback |
+| [src/diorama.js](src/diorama.js) | Procedural models, lighting, camera and scene animation |
+| [src/timeline.js](src/timeline.js) | Playback timing and captions |
+| [src/recitation.js](src/recitation.js) · [src/glyphs.js](src/glyphs.js) | Recitation player and audio-reactive script |
+| [src/styles.css](src/styles.css) | Screen layout, controls and visual states |
+| [docs/silver-tree.svg](docs/silver-tree.svg) | Original vector illustration used in the README and graphics fallback |
 
-Drag to rotate and scroll to zoom. The scene plays as a silent 16-second loop; press **Listen to the poem** to hear a recitation in Mongolian.
+## Historical sources
 
-## Historical basis
+- William of Rubruck describes the fountain’s layout, the trumpet signal, the four drinks and the two stairways. The diorama uses Rockhill’s 1900 translation and the Jackson readings included alongside it. [Rubruck’s account, University of Washington](https://depts.washington.edu/silkroad/texts/rubruck.html#palace)
+- The tiled floor and column bases take cues from the excavated Great Hall of Karakorum, a Buddhist temple of the period. [German Archaeological Institute](https://www.dainst.org/en/research/projects/noslug/4924) · [Excavation notes and photographs](https://www.dainst.blog/?p=7599)
+- The fountain’s dimensions, ornament and arrangement of figures are interpretive. The four seated lions represent the milk-spouting lions in Rubruck’s account. The scene animates the four drinks from the serpents.
 
-Every element is checked against a source, and the in-page **Notes & sources** panel marks what is attested and what is inferred.
+## Credits and license
 
-- **The tree, the hall layout, the court and its customs** follow William of Rubruck's account (W. W. Rockhill's 1900 Hakluyt Society translation, with Peter Jackson's 1990 readings).
-- **The floor tiles, granite column bases and wooden columns** follow the Mongolian-German Karakorum Expedition's excavation of the "Great Hall", now identified as a Buddhist temple rather than the palace. Its finds are used only as a contemporary reference.
-- **Inferred details** include sizes and proportions, the lions' basins, figure faces and colours, and the composite cast of characters. None of these is described in the sources.
-
-### Sources
-
-- [William of Rubruck's Account of the Mongols (Rockhill translation), Silk Road Seattle](https://depts.washington.edu/silkroad/texts/rubruck.html)
-- [German Archaeological Institute (DAI): Conservation and restoration of the "Great Hall of Karakorum"](https://dainst.org/forschung/projekte/noslug/4924)
-- [DAI blog: 800 years of Karakorum, 20 years of Mongolian-German excavations](https://www.dainst.blog/?p=7599)
-- [Public Domain Review: The Khan's Drinking Fountain](https://publicdomainreview.org/essay/the-khans-drinking-fountain)
-
-## Credits
-
-- [three.js](https://threejs.org/) r160 (MIT licence), bundled in `vendor/three/` with its licence.
-- The background waterfall shows the first stanza of *My Native Land* (*Minii nutag*) by Dashdorjiin Natsagdorj (1906–1937), which is in the public domain. It was transcribed from the Cyrillic text into the traditional Mongolian script for this page and has not been checked by a native reader.
-- The script is set in a Menksoft typeface (Menksoft Baganatig), bundled as `fonts/zg.ttf`.
-- The poem recitation (`Tuuhiinshuleg_audio.m4a`) comes from [this YouTube live stream](https://www.youtube.com/live/8AuyekGnW7E).
-- Quotations from Rubruck are from Rockhill's 1900 translation, which is in the public domain.
-- All geometry and textures are generated in code; the page uses no external images or models.
-
-## License
-
-[MIT](LICENSE).
+- The project code is [MIT-licensed](LICENSE). Three.js r160 includes its own [MIT license](vendor/three/LICENSE).
+- The background presents Dashdorjiin Natsagdorj’s *Түүхийн шүлэг* (*Historical Poem*) in traditional Mongolian script, using the bundled [Menksoft Baganatig font](fonts/zg.ttf). The transcription has yet to be checked by a native reader. [Sükhbaatar Public Library poetry collection](https://online.flipbuilder.com/dpwc/sdid/files/basic-html/page109.html)
+- The poem recitation is credited to the [original livestream](https://www.youtube.com/live/8AuyekGnW7E).
